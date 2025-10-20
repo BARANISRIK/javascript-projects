@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <h1 class="heading">Sign Up</h1>
+    <form class="form">  
+    <div class="box"> 
+    <div class="form-group">
+        <label class="form-name">Firstname</label>
+        <input type="text" name="firstname" class="form-field" id="firstname" placeholder="Enter your Firstname"><br>
+        <span style="display: none;" id="firstnameerror" class="message">Firstname should contain atleast 3 letters</span>
+    </div>
+    <div class="form-group">
+        <label class="form-name">Lastname</label>
+        <input type="text" name="lastname" class="form-field" id="lastname" placeholder="Enter your Lastname"><br>
+        <span style="display:none" id="lastnameerror" class="message">Enter a valid lastname</span>
+    </div>
+    <div class="form-group">
+        <label class="form-name">Email</label>
+        <input type="email" name="email"  class="form-field" id="email" placeholder="Enter your Email"><br>
+        <span style="display:none" id="emailpatternerror" class="message">Enter a valid email</span>
+    </div>
+    <div class="form-group">
+        <label class="form-name">Password</label>
+        <input type="password" name="password" class="form-field" id="password" placeholder="Enter your Password"><br>
+        <span style="display:none" id="passwordpatternerror" class="message">Password must contain one uppercase, lowercase, numeric and one special character</span>
+    </div>
+    <div class="form-group">
+        <label class="form-name">Confirm Password</label>
+        <input type="password" name="cpassword" class="form-field" id="cpassword" placeholder="Re-Enter your Password"><br>
+        <span style="display:none" id="cpasswordpatternerror" class="message">Re-Enter the password</span>
+    </div>
+    <div class="form-group">
+         <label class="form-name">Phone</label>
+        <input type="number" name="phone" class="form-field" id="phone" placeholder="Enter your Phone number"><br>
+        <span style="display:none" id="phonenumbererror" class="message">Number must contain only 10 digits</span>
+    </div>
+    <div class="form-group">
+        <input type="button" value="Submit" class="form-button" onclick="validateForm()" />
+    </div>
+    <p class="head">Already a member?<span class="sub-head"> Sign in</span></p>
+    </form>
+    </div>
+</body>
+</html>
+<script>
+    function validateForm(){
+        var firstname=document.getElementById("firstname").value
+        var lastname=document.getElementById("lastname").value
+        var email=document.getElementById("email").value
+        var password=document.getElementById("password").value
+        var cpassword=document.getElementById("cpassword").value
+        var phone=document.getElementById("phone").value
+
+        var emailPattern=/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+        var passwordPattern=/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{6,20}$/;
+        var phonePattern=/^\d{10}$/;
+
+        if(firstname==""){
+            document.getElementById("firstname").style="border:2px solid red"
+        }
+        else{
+            if(firstname.length<3){
+                document.getElementById("firstnameerror").style="display:block";
+                document.getElementById("firstname").style="border:2px solid red";
+            }
+            else{
+                document.getElementById("firstname").style="border:2px solid green"
+                document.getElementById("firstnameerror").style="display:none"
+            }
+        }
+        if(lastname==""){
+            document.getElementById("lastname").style="border:2px solid red"
+        }
+        else{
+            document.getElementById("lastname").style="border:2px solid green"
+        }
+        if(email==""){
+            document.getElementById("email").style="border:2px solid red"
+        }
+        else{
+            if(emailPattern.test(email)==true){
+                document.getElementById("email").style="border:2px solid green"
+                document.getElementById("emailpatternerror").style="display:none"
+            }
+            else{
+                document.getElementById("email").style="border:2px solid red"
+                document.getElementById("emailpatternerror").style="display:block"
+            }
+        }
+        if(password==""){
+            document.getElementById("password").style="border:2px solid red"
+        }
+        else{
+            if(passwordPattern.test(password)==true){
+                document.getElementById("password").style="border:2px solid green"
+                document.getElementById("passwordpatternerror").style="display:none"
+            }
+            else{
+                document.getElementById("passwordpatternerror").style="display:block"
+                 document.getElementById("password").style="border:2px solid red"
+            }
+        }
+        if(cpassword==""){
+            document.getElementById("cpassword").style="border:2px solid red"
+        }
+        else{
+            if(cpassword==password){
+                document.getElementById("cpassword").style="border:2px solid green"
+                document.getElementById("cpasswordpatternerror").style="display:none"
+            }
+            else{
+                document.getElementById("cpasswordpatternerror").style="display:block"
+                 document.getElementById("cpassword").style="border:2px solid red"
+            }
+        }
+        if(phone==""){
+            document.getElementById("phone").style="border:2px solid red"
+        }
+        else{
+            if(phonePattern.test(phone)){
+                document.getElementById("phone").style="border:2px solid green"
+                document.getElementById("phonenumbererror").style="display:none"
+            }
+            else{
+                document.getElementById("phone").style="border:2px solid red"
+                document.getElementById("phonenumbererror").style="display:block"
+            }
+        }
+        
+        
+    }
+</script>
